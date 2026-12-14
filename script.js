@@ -24,3 +24,7 @@ function addItem() {
 }
 
 addButton.addEventListener("click",addItem);
+
+itemInput.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") Delete();
+});
