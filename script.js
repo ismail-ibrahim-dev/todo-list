@@ -6,12 +6,21 @@ const list = document.getElementById("list");
 
 let items = [];
 
+function showItems() {
+  list.innerHTML = "";
+  for (const item of items) {
+    const li = document.createElement("li");
+    li.textContent = item;
+    list.appendChild(li);
+  }
+}
+
 function addItem() {
   const name = itemInput.value.trim();
   if (name === "") return;
   items.push(name);
   itemInput.value = "";
-  console.log(items);
+   showItems();
 }
 
 addButton.addEventListener("click",addItem);
