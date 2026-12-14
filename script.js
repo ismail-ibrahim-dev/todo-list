@@ -9,7 +9,10 @@ let items = [];
 function showItems() {
   list.innerHTML = "";
   for (let i = 0; i < items.length; i++) {
-    const li = document.createElement("li");
+      const word = filterInput.value.toLowerCase();
+    if (!items[i].toLowerCase().includes(word)) continue;
+
+    const li = document.createElement("li");  
     li.textContent = items[i];
 
     const deleteButton = document.createElement("button");
@@ -17,11 +20,16 @@ function showItems() {
     deleteButton.addEventListener("click", function () {
       items.splice(i, 1);
       showItems();
+      
     });
 
     li.appendChild(deleteButton);
     list.appendChild(li);
   }
+
+   counter.textContent = "Items: " + items.length;
+
+  
 }
 
 function addItem() {
@@ -36,3 +44,5 @@ addButton.addEventListener("click",addItem);
 itemInput.addEventListener("keydown", function (event) {
   if (event.key === "Enter") addItem();
 });
+
+filterInput.addEventListener("input", showItems);
