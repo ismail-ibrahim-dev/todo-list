@@ -8,9 +8,18 @@ let items = [];
 
 function showItems() {
   list.innerHTML = "";
-  for (const item of items) {
+  for (let i = 0; i < items.length; i++) {
     const li = document.createElement("li");
-    li.textContent = item;
+    li.textContent = items[i];
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.addEventListener("click", function () {
+      items.splice(i, 1);
+      showItems();
+    });
+
+    li.appendChild(deleteButton);
     list.appendChild(li);
   }
 }
@@ -22,9 +31,8 @@ function addItem() {
   itemInput.value = "";
    showItems();
 }
-
 addButton.addEventListener("click",addItem);
 
 itemInput.addEventListener("keydown", function (event) {
-  if (event.key === "Enter") Delete();
+  if (event.key === "Enter") addItem();
 });
